@@ -159,6 +159,8 @@ const designTokens = [
   display: flex;
   flex-direction: column;
   gap: 22px;
+  width: 100%;
+  min-width: 0;
 }
 
 .hero-accent {
@@ -172,6 +174,7 @@ const designTokens = [
   font-weight: 700;
   color: var(--cui-text-title);
   line-height: 1.3;
+  overflow-wrap: break-word;
 }
 
 .hero-lead {
@@ -179,16 +182,28 @@ const designTokens = [
   font-size: 14.5px;
   color: var(--cui-text-body);
   max-width: 860px;
+  overflow-wrap: break-word;
 }
 
 .two-col {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  width: 100%;
 }
 
 .two-col > * {
   min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-title {
+    font-size: 19px;
+  }
 }
 
 .controls-row {
@@ -262,8 +277,21 @@ const designTokens = [
 
 .token-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .token-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .token-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .token-item {

@@ -58,16 +58,25 @@ const store = useMigrationStore();
 html,
 body {
   margin: 0;
-  max-width: 100%;
-  overflow-x: clip;
+  width: 100%;
   background: var(--cui-bg-page);
   color: var(--cui-text-body);
   font-family: var(--cui-font-base);
   line-height: var(--cui-lh-body);
 }
 
+#app {
+  width: 100%;
+}
+
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .demo-shell {
   min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -76,6 +85,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
+  width: 100%;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--cui-border);
@@ -83,6 +93,8 @@ body {
 
 .demo-header-inner {
   max-width: 1120px;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 14px 24px;
   display: flex;
@@ -152,6 +164,7 @@ body {
   flex: 1;
   max-width: 1120px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 28px 24px 48px;
   box-sizing: border-box;
@@ -166,6 +179,7 @@ body {
 .demo-footer-inner {
   max-width: 1120px;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
   padding: 16px 24px;
   display: flex;
@@ -199,16 +213,16 @@ body {
 
 @media (max-width: 640px) {
   .demo-header-inner {
-    padding: 12px 16px;
+    padding: 12px 18px;
     gap: 12px;
   }
 
   .demo-main {
-    padding: 18px 16px 36px;
+    padding: 20px 18px 40px;
   }
 
   .demo-footer-inner {
-    padding: 16px;
+    padding: 18px 20px;
     flex-direction: column;
     gap: 6px;
   }

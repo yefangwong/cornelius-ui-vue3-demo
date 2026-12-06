@@ -296,6 +296,8 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   display: flex;
   flex-direction: column;
   gap: 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 .toolbar-strip {
@@ -305,6 +307,7 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   gap: 14px;
   flex-wrap: wrap;
   margin-bottom: 18px;
+  width: 100%;
 }
 
 .search-group {
@@ -313,6 +316,8 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   align-items: center;
   flex-wrap: wrap;
   flex: 1;
+  min-width: 0;
+  width: 100%;
 }
 
 .dep-select {
@@ -320,10 +325,29 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   min-width: 130px;
 }
 
+@media (max-width: 640px) {
+  .toolbar-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dep-select {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
 .emp-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: 14px;
+  width: 100%;
+}
+
+@media (max-width: 520px) {
+  .emp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .emp-card {
@@ -370,9 +394,9 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   border: 1px solid var(--cui-border);
   border-radius: var(--cui-radius-lg);
   padding: 22px 24px;
-  width: min(460px, calc(100vw - 32px));
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 32px);
+  width: min(460px, calc(100% - 40px));
+  max-width: calc(100% - 40px);
+  max-height: calc(100dvh - 40px);
   margin: auto;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -435,12 +459,19 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 
 .diff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  width: 100%;
 }
 
 .diff-grid > * {
   min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .diff-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .diff-label {
