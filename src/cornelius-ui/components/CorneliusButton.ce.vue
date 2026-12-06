@@ -39,7 +39,7 @@ const handleClick = (e) => {
 </script>
 
 <template>
-  <button :type="type" :class="classes" :disabled="disabled || loading" @click="handleClick">
+  <button :type="type" :class="classes" :disabled="disabled || loading" @click.stop="handleClick">
     <span v-if="loading" class="spinner"></span>
     <slot v-else>{{ label }}</slot>
   </button>
