@@ -40,9 +40,8 @@ function selectRow(id) {
   selectedId.value = selectedId.value === id ? null : id;
 }
 
-// Native <dialog> state (replaces manual dialogVisible flags + jQuery DOM manipulation)
 const dialogRef = ref(null);
-const dialogType = ref('add'); // 'add' | 'edit'
+const dialogType = ref('add');
 const formError = ref('');
 const empForm = reactive({
   id: null,
@@ -138,15 +137,15 @@ Vue.component('data-toolbar', {
   \`
 });`,
   toolbarV3: [
-    '<!-- After: DataToolbar.vue (Vue 3 SFC + Web Component) -->',
+    '<!-- After: DataToolbar.vue (Vue 3 SFC + CorneliusUI) -->',
     '<script setup>',
     'defineProps({ hasSelection: Boolean });',
     "const emit = defineEmits(['add', 'edit', 'delete']);",
     '<' + '/script>',
     '<template>',
     '  <cornelius-button size="sm" label="+ 新增員工" @click="emit(\'add\')" />',
-    '  <button :disabled="!hasSelection" @click="emit(\'edit\')">修改選取</button>',
-    '  <button :disabled="!hasSelection" @click="emit(\'delete\')">刪除選取</button>',
+    '  <button class="cui-btn cui-btn-secondary cui-btn-sm" :disabled="!hasSelection" @click="emit(\'edit\')">修改選取</button>',
+    '  <button class="cui-btn cui-btn-danger cui-btn-sm" :disabled="!hasSelection" @click="emit(\'delete\')">刪除選取</button>',
     '<' + '/template>',
   ].join('\n'),
   empV2: `// Before: csp-portal-web/templates/emp/show.html (Vue 2 + jQuery 738 行單檔)
@@ -172,26 +171,22 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 
 <template>
   <div class="playbook-stack">
-    <!-- Interactive Real-world Emp Management Demo -->
-    <section class="panel-card">
-      <div class="top-head">
-        <div>
-          <span class="tag-badge tag-orange">真實專案重構 · emp/show.html + DataToolbar.js</span>
-          <h2 class="section-title" style="margin-top: 10px">
-            Madaga 員工管理：從 Vue 2 CDN + jQuery 升級至 Vue 3 SFC
-          </h2>
-          <p class="section-desc">
-            取材自 <code>madaga/csp-portal-web</code> 真實頁面（2023 Thymeleaf → 2024 Vue 2 CDN → 2026/07 <code>&lt;data-toolbar&gt;</code> → 2026/08 CorneliusUI → 本頁 Vue 3 SFC）。點選下方員工卡片即可操作新增、修改與刪除。
-          </p>
-        </div>
+    <!-- Interactive Real-world Emp Management Demo using CorneliusUI .cui-* -->
+    <section class="cui-card">
+      <div class="cui-card-header">
+        <h2 class="cui-card-title">Madaga 員工管理：Vue 2 CDN + jQuery ➔ Vue 3 SFC</h2>
+        <span class="cui-badge cui-badge-warning">emp/show.html + DataToolbar.js</span>
       </div>
+      <p class="section-desc">
+        取材自 <code>madaga/csp-portal-web</code> 真實頁面，卡片、表單與按鈕全數直接套用 <code>CorneliusUI</code>（<code>.cui-card-interactive</code> / <code>.cui-select</code> / <code>.cui-btn-*</code> / <code>&lt;cornelius-button&gt;</code>）。點選下方卡片即可測試新增、修改與刪除。
+      </p>
 
       <div class="toolbar-strip">
         <div class="search-group">
           <div style="min-width: 210px; flex: 1">
             <CorneliusInput v-model="searchName" placeholder="搜尋工號或姓名（即時過濾）" />
           </div>
-          <select v-model="searchDepId" class="dep-select" aria-label="篩選部門">
+          <select v-model="searchDepId" class="cui-select dep-select" aria-label="篩選部門">
             <option value="">全部部門</option>
             <option v-for="d in depList" :key="d.id" :value="d.id">{{ d.name }}</option>
           </select>
@@ -209,13 +204,13 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
         <article
           v-for="emp in filteredList"
           :key="emp.id"
-          class="emp-card"
+          class="cui-card cui-card-interactive emp-card"
           :class="{ 'is-selected': selectedId === emp.id }"
           @click="selectRow(emp.id)"
         >
           <div class="emp-card-top">
             <span class="emp-num">{{ emp.number }}</span>
-            <span class="tag-badge tag-orange">{{ getDepName(emp.depId) }}</span>
+            <span class="cui-badge cui-badge-warning">{{ getDepName(emp.depId) }}</span>
           </div>
           <h3 class="emp-name">{{ emp.name }}</h3>
           <div class="emp-meta">性別：{{ emp.gender }} · 年齡：{{ emp.age }} 歲</div>
@@ -230,40 +225,43 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
           <CorneliusInput v-model="empForm.number" label="員工編號" placeholder="EMP-004" />
           <CorneliusInput v-model="empForm.name" label="姓名" placeholder="請輸入姓名" />
           <div class="inline-row">
-            <label class="mini-field">
-              性別
-              <select v-model="empForm.gender" class="dep-select">
+            <div class="cui-form-group" style="margin-bottom: 0">
+              <label class="cui-label">性別</label>
+              <select v-model="empForm.gender" class="cui-select">
                 <option value="男">男</option>
                 <option value="女">女</option>
               </select>
-            </label>
-            <label class="mini-field">
-              年齡
-              <input v-model="empForm.age" type="number" class="dep-select" min="18" max="80" />
-            </label>
-            <label class="mini-field">
-              所屬部門
-              <select v-model="empForm.depId" class="dep-select">
+            </div>
+            <div class="cui-form-group" style="margin-bottom: 0">
+              <label class="cui-label">年齡</label>
+              <input v-model="empForm.age" type="number" class="cui-input" min="18" max="80" />
+            </div>
+            <div class="cui-form-group" style="margin-bottom: 0">
+              <label class="cui-label">所屬部門</label>
+              <select v-model="empForm.depId" class="cui-select">
                 <option v-for="d in depList" :key="d.id" :value="d.id">{{ d.name }}</option>
               </select>
-            </label>
+            </div>
           </div>
           <p v-if="formError" class="err-msg">{{ formError }}</p>
         </div>
         <div class="dialog-actions">
-          <button type="button" class="cancel-btn" @click="dialogRef?.close()">取消</button>
+          <button type="button" class="cui-btn cui-btn-secondary cui-btn-sm" @click="dialogRef?.close()">取消</button>
           <cornelius-button size="sm" label="儲存" @click="saveEmployee"></cornelius-button>
         </div>
       </dialog>
     </section>
 
     <!-- Authentic Before / After Code Comparison -->
-    <section class="panel-card">
-      <h3 class="section-title">真實程式碼升級對照（Before vs. After）</h3>
+    <section class="cui-card">
+      <div class="cui-card-header">
+        <h3 class="cui-card-title">真實程式碼升級對照（Before vs. After）</h3>
+        <span class="cui-badge cui-badge-success">100% 實體專案實證</span>
+      </div>
       <p class="section-desc">以下均為 <code>madaga/csp-portal-web</code> 實際存在的 Vue 2 寫法與本頁重構後的 Vue 3 SFC 對照。</p>
 
       <div class="case-box">
-        <h4 class="case-sub">1. DataToolbar.js（全域字串模板）➔ DataToolbar.vue（SFC + defineEmits + Web Component）</h4>
+        <h4 class="case-sub">1. DataToolbar.js（全域字串模板）➔ DataToolbar.vue（SFC + defineEmits + CorneliusUI）</h4>
         <div class="diff-grid">
           <div>
             <div class="diff-label is-old">Before · Vue 2 CDN</div>
@@ -318,12 +316,8 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 }
 
 .dep-select {
-  padding: 10px 12px;
-  border-radius: var(--cui-radius-md);
-  border: 1px solid var(--cui-border);
-  background: var(--cui-surface);
-  font-family: inherit;
-  font-size: 13px;
+  width: auto;
+  min-width: 130px;
 }
 
 .emp-grid {
@@ -334,21 +328,11 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 
 .emp-card {
   padding: 16px;
-  border-radius: var(--cui-radius-md);
-  border: 2px solid var(--cui-border);
-  background: var(--cui-surface);
-  cursor: pointer;
-  transition: var(--cui-transition);
-}
-
-.emp-card:hover {
-  border-color: var(--cui-primary-border);
-  transform: translateY(-1px);
 }
 
 .emp-card.is-selected {
   border-color: var(--cui-primary);
-  background: var(--cui-primary-light);
+  background-color: var(--cui-primary-light);
 }
 
 .emp-card-top {
@@ -407,14 +391,6 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   gap: 10px;
 }
 
-.mini-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
 .err-msg {
   margin: 0;
   color: var(--cui-danger);
@@ -427,15 +403,6 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-}
-
-.cancel-btn {
-  padding: 8px 16px;
-  border-radius: var(--cui-radius-sm);
-  border: 1px solid var(--cui-border);
-  background: var(--cui-surface);
-  cursor: pointer;
-  font-weight: 600;
 }
 
 .case-box {

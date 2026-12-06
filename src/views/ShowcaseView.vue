@@ -5,7 +5,6 @@ import { useMigrationStore } from '../stores/migrationStore';
 
 const store = useMigrationStore();
 
-// Interactive Web Component (<cornelius-button>) playground state
 const btnSize = ref('md');
 const btnLoading = ref(false);
 const btnDisabled = ref(false);
@@ -27,7 +26,6 @@ function triggerSimulatedSubmit() {
   }, 900);
 }
 
-// Vue 3.4+ defineModel() form demo
 const policyHolder = ref('王大明');
 const policyCode = ref('POL-2026-001');
 const codeError = computed(() => {
@@ -50,33 +48,31 @@ const designTokens = [
 
 <template>
   <div class="showcase-stack">
-    <section class="hero-card">
-      <span class="tag-badge tag-orange">Strangler Fig 絞殺榕共存策略</span>
-      <h2 class="hero-title">用 Vue 3 Web Components + Design Tokens 實現零風險 Vue 2 升級</h2>
+    <section class="cui-card hero-accent">
+      <span class="cui-badge cui-badge-warning">Strangler Fig 絞殺榕共存策略</span>
+      <h2 class="hero-title">用 Vue 3 Web Components + CorneliusUI Design System 實現零風險 Vue 2 升級</h2>
       <p class="hero-lead">
         面對企業既有 Vue 2 / JSP / Thymeleaf 系統，大爆炸式重寫往往伴隨高昂回歸風險。
         <strong>CorneliusUI</strong> 採用 Vue 3 原生 <code>defineCustomElement (.ce.vue)</code> 打包標準 W3C Web Components，
-        以 Shadow DOM 100% 隔離樣式，讓新開發的 Vue 3 元件能直接嵌入舊頁面並存，逐頁平滑完成遷移。
+        以 Shadow DOM 100% 隔離樣式，並搭配純 CSS <code>.cui-*</code> 元件系統，讓新開發的 Vue 3 元件能直接嵌入舊頁面並存。
       </p>
     </section>
 
     <div class="two-col">
       <!-- Web Component Playground -->
-      <section class="panel-card">
-        <div class="card-head">
-          <div>
-            <h3 class="section-title">1. 原生 Custom Element：&lt;cornelius-button&gt;</h3>
-            <p class="section-desc">
-              來自 <code>CorneliusButton.ce.vue</code>（Shadow DOM 隔離 + Apple HIG 實體微縮按壓反饋，零水波紋延遲）。
-            </p>
-          </div>
-          <span class="tag-badge tag-green">點擊 {{ clickCount }} 次</span>
+      <section class="cui-card">
+        <div class="cui-card-header">
+          <h3 class="cui-card-title">1. 原生 Custom Element：&lt;cornelius-button&gt;</h3>
+          <span class="cui-badge cui-badge-success">點擊 {{ clickCount }} 次</span>
         </div>
+        <p class="section-desc">
+          一字未改取自 <code>CorneliusButton.ce.vue</code>（Shadow DOM 隔離 + Apple HIG 實體微縮按壓反饋）。
+        </p>
 
         <div class="controls-row">
           <label class="ctrl-item">
             尺寸
-            <select v-model="btnSize" class="ctrl-select">
+            <select v-model="btnSize" class="cui-select ctrl-select">
               <option value="sm">sm</option>
               <option value="md">md</option>
               <option value="lg">lg</option>
@@ -99,18 +95,21 @@ const designTokens = [
         </div>
 
         <div class="action-bar">
-          <button type="button" class="ghost-btn" @click="triggerSimulatedSubmit">
+          <button type="button" class="cui-btn cui-btn-outline cui-btn-sm" @click="triggerSimulatedSubmit">
             模擬 900ms 非同步 Loading
           </button>
-          <span class="micro-note">可直接貼入任何 Vue 2 / JSP / React 頁面使用</span>
+          <span class="micro-note">可直接貼入任何 Vue 2 / JSP / React 頁面</span>
         </div>
       </section>
 
       <!-- Vue 3 defineModel Input Playground -->
-      <section class="panel-card">
-        <h3 class="section-title">2. Vue 3.4+ defineModel()：&lt;CorneliusInput&gt;</h3>
+      <section class="cui-card">
+        <div class="cui-card-header">
+          <h3 class="cui-card-title">2. CorneliusUI 表單：&lt;CorneliusInput&gt;</h3>
+          <span class="cui-badge cui-badge-neutral">forms.css + defineModel</span>
+        </div>
         <p class="section-desc">
-          取代 Vue 2 繁瑣的 <code>props: ['value']</code> + <code>$emit('input')</code>，單行宣告雙向綁定並內建 <code>useId()</code> 無障礙關聯。
+          直接套用 <code>forms.css</code>（<code>.cui-form-group</code> / <code>.cui-label</code> / <code>.cui-input</code>）並以 Vue 3.4+ <code>defineModel()</code> 取代 Vue 2 <code>value/@input</code>。
         </p>
 
         <div class="form-stack">
@@ -137,13 +136,13 @@ const designTokens = [
     </div>
 
     <!-- Design Tokens -->
-    <section class="panel-card">
-      <h3 class="section-title">3. CorneliusUI 語意 Design Tokens（純 CSS 變數驅動）</h3>
-      <p class="section-desc">
-        依 ADR-001 規範，排版與色彩全面由語意 CSS 變數管理，不依賴特定 UI 框架，確保跨框架遷移時視覺零漂移。
-      </p>
+    <section class="cui-card">
+      <div class="cui-card-header">
+        <h3 class="cui-card-title">3. CorneliusUI 語意 Design Tokens（tokens.css）</h3>
+        <span class="cui-badge cui-badge-neutral">純 CSS 變數驅動</span>
+      </div>
       <div class="token-grid">
-        <div v-for="t in designTokens" :key="t.name" class="token-item">
+        <div v-for="t in designTokens" :key="t.name" class="cui-card cui-stat-card token-item">
           <div class="swatch" :style="{ background: t.hex }"></div>
           <div>
             <div class="token-name">{{ t.name }}</div>
@@ -162,17 +161,14 @@ const designTokens = [
   gap: 22px;
 }
 
-.hero-card {
+.hero-accent {
   background: linear-gradient(135deg, #ffffff 0%, #fff7f2 100%);
-  border: 1px solid var(--cui-primary-border);
-  border-radius: var(--cui-radius-lg);
-  padding: 26px 28px;
-  box-shadow: var(--cui-shadow-card);
+  border-color: var(--cui-primary-border);
 }
 
 .hero-title {
   margin: 12px 0 8px;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 700;
   color: var(--cui-text-title);
   line-height: 1.3;
@@ -191,13 +187,6 @@ const designTokens = [
   gap: 20px;
 }
 
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-
 .controls-row {
   display: flex;
   flex-wrap: wrap;
@@ -207,12 +196,17 @@ const designTokens = [
   font-size: 13px;
 }
 
+.ctrl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .ctrl-select {
-  margin-left: 6px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  border: 1px solid var(--cui-border);
-  font-family: inherit;
+  width: auto;
+  height: 36px;
+  min-height: 36px;
+  padding: 4px 32px 4px 10px;
 }
 
 .ctrl-check {
@@ -242,17 +236,6 @@ const designTokens = [
   flex-wrap: wrap;
 }
 
-.ghost-btn {
-  padding: 7px 14px;
-  border-radius: 10px;
-  border: 1px solid var(--cui-primary-border);
-  background: var(--cui-primary-light);
-  color: var(--cui-primary-dark);
-  font-weight: 600;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-
 .micro-note {
   font-size: 12px;
   color: var(--cui-text-muted);
@@ -280,12 +263,9 @@ const designTokens = [
 }
 
 .token-item {
-  display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid var(--cui-border);
+  padding: 12px 14px;
 }
 
 .swatch {

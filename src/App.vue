@@ -18,21 +18,20 @@ const store = useMigrationStore();
         </div>
 
         <nav class="demo-nav" aria-label="主導覽">
-          <RouterLink to="/" class="nav-pill" active-class="is-active">
+          <RouterLink to="/" class="cui-btn cui-btn-sm cui-btn-pill nav-link" active-class="is-active">
             元件展台 (.ce.vue)
           </RouterLink>
-          <RouterLink to="/migration" class="nav-pill" active-class="is-active">
+          <RouterLink to="/migration" class="cui-btn cui-btn-sm cui-btn-pill nav-link" active-class="is-active">
             員工管理 Vue 2 → 3 實戰
           </RouterLink>
-          <RouterLink to="/architecture" class="nav-pill" active-class="is-active">
+          <RouterLink to="/architecture" class="cui-btn cui-btn-sm cui-btn-pill nav-link" active-class="is-active">
             ADR-001 與資安基線
           </RouterLink>
         </nav>
 
-        <div class="progress-chip" title="Pinia Store 即時追蹤遷移檢核進度">
-          <span class="dot"></span>
-          <span>遷移進度 {{ store.progressPercent }}%</span>
-        </div>
+        <span class="cui-badge cui-badge-success" title="Pinia Store 即時追蹤遷移檢核進度">
+          ● 遷移進度 {{ store.progressPercent }}%
+        </span>
       </div>
     </header>
 
@@ -124,44 +123,20 @@ body {
   flex-wrap: wrap;
 }
 
-.nav-pill {
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
+.nav-link {
   color: var(--cui-text-secondary);
-  padding: 8px 14px;
-  border-radius: var(--cui-radius-pill);
-  transition: var(--cui-transition);
+  background: transparent;
 }
 
-.nav-pill:hover {
+.nav-link:hover {
   background: var(--cui-surface-subtle);
   color: var(--cui-text-title);
 }
 
-.nav-pill.is-active {
+.nav-link.is-active {
   background: var(--cui-primary-light);
   color: var(--cui-primary-dark);
-  border: 1px solid var(--cui-primary-border);
-}
-
-.progress-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: var(--cui-radius-pill);
-  background: var(--cui-success-light);
-  color: var(--cui-success);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.progress-chip .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--cui-success);
+  border-color: var(--cui-primary-border);
 }
 
 .demo-main {
@@ -190,51 +165,10 @@ body {
   color: var(--cui-text-muted);
 }
 
-/* Shared card helpers */
-.panel-card {
-  background: var(--cui-surface);
-  border: 1px solid var(--cui-border);
-  border-radius: var(--cui-radius-lg);
-  padding: 22px 24px;
-  box-shadow: var(--cui-shadow-card);
-}
-
-.section-title {
-  margin: 0 0 6px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--cui-text-title);
-}
-
 .section-desc {
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   font-size: 14px;
   color: var(--cui-text-secondary);
-}
-
-.tag-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border-radius: var(--cui-radius-pill);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.tag-orange {
-  background: var(--cui-primary-light);
-  color: var(--cui-primary-dark);
-  border: 1px solid var(--cui-primary-border);
-}
-
-.tag-green {
-  background: var(--cui-success-light);
-  color: var(--cui-success);
-}
-
-.tag-amber {
-  background: var(--cui-warning-light);
-  color: var(--cui-warning);
 }
 
 .code-block {
