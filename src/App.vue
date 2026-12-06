@@ -22,7 +22,7 @@ const store = useMigrationStore();
             元件展台 (.ce.vue)
           </RouterLink>
           <RouterLink to="/migration" class="nav-pill" active-class="is-active">
-            Vue 2 → 3 遷移對照板
+            員工管理 Vue 2 → 3 實戰
           </RouterLink>
           <RouterLink to="/architecture" class="nav-pill" active-class="is-active">
             ADR-001 與資安基線

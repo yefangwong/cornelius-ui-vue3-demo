@@ -11,12 +11,10 @@
    - 原生 Vue 3 Custom Element `<cornelius-button>`（`CorneliusButton.ce.vue`）：透過 **Shadow DOM 100% 樣式隔離**，讓新開發的 Vue 3 元件可直接嵌入既有 Vue 2 / JSP / Thymeleaf 頁面，實現零風險漸進式升級。
    - Vue 3.4+ `defineModel()` 表單元件 `<CorneliusInput>`（取代 Vue 2 `value` / `@input`）＋ `useId()` 無障礙欄位綁定。
    - **Apple HIG 實體微交互**（`scale(0.96)` 零延遲實體按壓 ＋ 柔和光影提亮）與純語意 CSS Design Tokens。
-2. **Vue 2 → Vue 3 五大核心破口互動對照板（`/migration`）**
-   - **Case 1**：Vue 2 `mixins` 隱式命名衝突 → Vue 3 **Composable**（`useMigrationFilter`）
-   - **Case 2**：`value`/`@input` ＋ `.sync` → Vue 3.4+ **`defineModel()`**
-   - **Case 3**：已移除之 `EventBus ($on/$off)` → **Pinia 3 Setup Store**（跨元件即時事件流與進度同步）
-   - **Case 4**：`Object.defineProperty`（`Vue.set` / 陣列索引陷阱）→ **ES6 Proxy 原生深層響應實測**
-   - **Case 5**：`v-if` / `v-for` 優先級反轉防呆 ＋ 瀏覽器原生 Top-Layer **`<dialog>`** 彈窗
+2. **真實頁面重構實戰：`emp/show.html` ＋ `DataToolbar.js`（`#/migration`）**
+   - 直接取材自 `madaga/csp-portal-web` 既有真實頁面（2023 Thymeleaf → 2024 Vue 2 CDN → 2026/07 `<data-toolbar>` → 2026/08 CorneliusUI → Vue 3 SFC）。
+   - **DataToolbar**：從 Vue 2 全域 `Vue.component('data-toolbar', ...)` 字串模板升級為 Vue 3 SFC + 顯式 `defineEmits(['add', 'edit', 'delete'])` + `<cornelius-button>`。
+   - **員工管理 CRUD**：從 jQuery `$(function(){})` + `new Vue({ el: '#container', data: { ... } })` 738 行單檔重構為 `<script setup>` + `ref/reactive/computed` + 原生 `<dialog>`，可直接在頁面上點選卡片操作查詢、新增、修改與刪除，並附真實 Before / After 程式碼對照。
 3. **企業級架構與資安基線（`/architecture`）**
    - 完整呈現 **ADR-001** 設計決策與三階段絞殺榕遷移路線（Coexist → Refactor → Hardening）。
    - 現代化工具鏈：**Vue 3.5 + Pinia 3 + Vue Router 4 + Vite 8.4 + Node 22 LTS**，`npm audit` **0 vulnerabilities**。
