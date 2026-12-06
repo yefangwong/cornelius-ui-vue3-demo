@@ -49,8 +49,17 @@ const store = useMigrationStore();
 </template>
 
 <style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--cui-bg-page);
   color: var(--cui-text-body);
   font-family: var(--cui-font-base);
@@ -151,10 +160,12 @@ body {
 .demo-footer {
   border-top: 1px solid var(--cui-border);
   background: var(--cui-surface);
+  width: 100%;
 }
 
 .demo-footer-inner {
   max-width: 1120px;
+  width: 100%;
   margin: 0 auto;
   padding: 16px 24px;
   display: flex;
@@ -163,6 +174,7 @@ body {
   flex-wrap: wrap;
   font-size: 12px;
   color: var(--cui-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .section-desc {
@@ -174,6 +186,7 @@ body {
 .code-block {
   margin: 0;
   padding: 14px 16px;
+  max-width: 100%;
   border-radius: var(--cui-radius-md);
   background: #1e1d1b;
   color: #f4f4f2;
@@ -181,5 +194,23 @@ body {
   font-size: 12.5px;
   line-height: 1.55;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  .demo-header-inner {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .demo-main {
+    padding: 18px 16px 36px;
+  }
+
+  .demo-footer-inner {
+    padding: 16px;
+    flex-direction: column;
+    gap: 6px;
+  }
 }
 </style>

@@ -183,7 +183,7 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 
       <div class="toolbar-strip">
         <div class="search-group">
-          <div style="min-width: 210px; flex: 1">
+          <div style="min-width: 0; flex: 1 1 200px">
             <CorneliusInput v-model="searchName" placeholder="搜尋工號或姓名（即時過濾）" />
           </div>
           <select v-model="searchDepId" class="cui-select dep-select" aria-label="篩選部門">
@@ -322,7 +322,7 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 
 .emp-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: 14px;
 }
 
@@ -366,10 +366,16 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 }
 
 .cui-native-dialog {
+  box-sizing: border-box;
   border: 1px solid var(--cui-border);
   border-radius: var(--cui-radius-lg);
   padding: 22px 24px;
-  width: min(460px, 90vw);
+  width: min(460px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   box-shadow: var(--cui-shadow-modal);
   font-family: var(--cui-font-base);
 }
@@ -377,6 +383,8 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 .cui-native-dialog::backdrop {
   background: rgba(30, 29, 27, 0.45);
   backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .dialog-form {
@@ -387,8 +395,18 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 
 .inline-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .cui-native-dialog {
+    padding: 18px 16px;
+  }
+
+  .inline-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .err-msg {
@@ -417,8 +435,12 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 
 .diff-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 12px;
+}
+
+.diff-grid > * {
+  min-width: 0;
 }
 
 .diff-label {
