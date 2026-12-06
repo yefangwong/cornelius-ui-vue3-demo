@@ -1,6 +1,7 @@
 # CorneliusUI × Vue 2 → Vue 3 企業級漸進式遷移實戰 Demo
 
 > **作者**：翁藝芳（Ye-Fang Wong）  
+> **線上互動 Demo**：https://yefangwong.github.io/cornelius-ui-vue3-demo/  
 > **定位**：聚焦企業／金融既有系統從 **Vue 2 (EOL)** 平滑升級至 **Vue 3** 的架構實戰作品集，結合自研 **CorneliusUI Design System（ADR-001）**、W3C Web Components 絞殺榕共存模式與零漏洞現代化前端工具鏈。
 
 ---
