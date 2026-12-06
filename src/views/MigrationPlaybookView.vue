@@ -390,14 +390,16 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
 }
 
 .cui-native-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
   box-sizing: border-box;
   border: 1px solid var(--cui-border);
   border-radius: var(--cui-radius-lg);
   padding: 22px 24px;
-  width: min(460px, calc(100% - 40px));
-  max-width: calc(100% - 40px);
-  max-height: calc(100dvh - 40px);
-  margin: auto;
+  width: min(440px, calc(100dvw - 48px));
+  max-width: calc(100dvw - 48px);
+  max-height: calc(100dvh - 48px);
   overflow-y: auto;
   overscroll-behavior: contain;
   box-shadow: var(--cui-shadow-modal);
@@ -415,12 +417,20 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dialog-form > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .inline-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
+  width: 100%;
 }
 
 @media (max-width: 520px) {
@@ -429,7 +439,7 @@ const empForm = reactive({ id: null, number: '', name: '', gender: '男', age: '
   }
 
   .inline-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
