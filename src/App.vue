@@ -21,6 +21,9 @@ const store = useMigrationStore();
           <RouterLink to="/" class="cui-btn cui-btn-sm cui-btn-pill nav-link" active-class="is-active">
             元件展台 (.ce.vue)
           </RouterLink>
+          <a href="https://yefangwong.github.io/cornelius-ui/" target="_blank" rel="noopener" class="cui-btn cui-btn-sm cui-btn-pill nav-link">
+            元件庫手冊 (cui-*) ↗
+          </a>
           <RouterLink to="/migration" class="cui-btn cui-btn-sm cui-btn-pill nav-link" active-class="is-active">
             員工管理 Vue 2 → 3 實戰
           </RouterLink>
