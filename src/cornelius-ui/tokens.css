@@ -1,12 +1,12 @@
 /**
  * CorneliusUI Design System - Design Tokens
- * Brand Color Palette: Hong Fang Terracotta Warm Orange (鴻方移動智能科技名片配色)
+ * Brand Color Palette: Customizable Primary Accent (Default: Warm Brick Orange)
  */
 :root {
   /* ========================================================
-     1. Brand Color Palette (鴻方暖磚橙 & 典雅暖白灰階)
+     1. Brand Color Palette (品牌自訂主色與典雅暖白灰階)
      ======================================================== */
-  /* Primary: 鴻方名片經典磚暖橙 */
+  /* Primary: 品牌主色（預設暖磚橙，可依客戶需求覆寫） */
   --cui-primary: #E26D38;
   --cui-primary-hover: #C95522;
   --cui-primary-active: #B24514;
@@ -28,14 +28,14 @@
   --cui-danger-hover: #B91C1C;
   --cui-danger-light: #FEF2F2;
 
-  /* Surfaces & Backgrounds (名片紙質暖白與細緻底色) */
+  /* Surfaces & Backgrounds (紙質暖白與細緻底色) */
   --cui-bg-page: #F8F8F7;
   --cui-surface: #FFFFFF;
   --cui-surface-subtle: #F4F4F2;
   --cui-border: #E5E5E2;
   --cui-border-focus: #E26D38;
 
-  /* Text Colors (名片深炭黑與典雅內文灰) */
+  /* Text Colors (深炭黑與典雅內文灰) */
   --cui-text-title: #1E1D1B;
   --cui-text-body: #3E3A36;
   --cui-text-secondary: #6B6661;

@@ -44,7 +44,7 @@ npm run preview
 ```text
 src/
 ├── cornelius-ui/
-│   ├── tokens.css                       # 鴻方暖磚橙 Design Tokens
+│   ├── tokens.css                       # 品牌可自訂 Design Tokens（預設暖磚橙）
 │   ├── index.js                         # registerCorneliusWebComponents()
 │   └── components/
 │       ├── CorneliusButton.ce.vue       # Vue 3 Web Component (Shadow DOM)

@@ -37,9 +37,9 @@ const codeError = computed(() => {
 });
 
 const designTokens = [
-  { name: '--cui-primary', hex: '#E26D38', usage: '鴻方暖磚橙 · 主行動按鈕' },
+  { name: '--cui-primary', hex: '#E26D38', usage: '預設暖磚橙（支援自訂）· 主行動按鈕' },
   { name: '--cui-primary-light', hex: '#FFF3EC', usage: '暖橙淡底 · Active 狀態' },
-  { name: '--cui-bg-page', hex: '#F8F8F7', usage: '名片紙質暖白 · 頁面底色' },
+  { name: '--cui-bg-page', hex: '#F8F8F7', usage: '紙質暖白 · 頁面底色' },
   { name: '--cui-text-title', hex: '#1E1D1B', usage: '深炭黑 · 標題文字' },
   { name: '--cui-success', hex: '#16A34A', usage: '語意綠 · 通過 / 零漏洞' },
   { name: '--cui-danger', hex: '#DC2626', usage: '語意紅 · 攔截 / 錯誤' },

@@ -132,7 +132,7 @@ const handleClick = (e) => {
 }
 
 .c-btn-primary {
-  /* 使用 Madaga CSP (鴻方) 的專屬設計 Token */
+  /* 使用 CorneliusUI 的專屬設計 Token */
   background: var(--cui-primary, #E26D38);
   color: white;
   /* 換成 Material Design (Quasar) 標準的超柔和陰影 (Elevation 2) */
